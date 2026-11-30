@@ -1,9 +1,9 @@
 cask "funclash" do
   arch arm: "arm64", intel: "amd64"
 
-  version "1.0.21"
-  sha256 arm:   "d31eb1922f01349e23524a8ca19ea17e5c22227b36de937e9f45d2636f25b26d",
-         intel: "436a72f576ad2b4bc8b6c5f184232790d332beb05ca004b4d5264417a988530f"
+  version "1.0.23"
+  sha256 arm:   "2b6a6c5c72546dd6ee6b40719ae40f554392c7859c309d39fd26dd7c7cbb1406",
+         intel: "e20f1bd28a1348e28e232f64222a39df621c23fa5301f0278e5360c882b44646"
 
   url "https://github.com/farfarfun/funclash/releases/download/v#{version}/FunClash-#{version}-macos-#{arch}.dmg"
   name "FunClash"
