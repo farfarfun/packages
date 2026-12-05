@@ -1,32 +1,32 @@
 class Fundeploy < Formula
   desc "Manage development toolchains, local services and package mirrors from one CLI"
   homepage "https://github.com/farfarfun/fundeploy"
-  version "0.3.39"
+  version "0.3.40"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/farfarfun/fundeploy/releases/download/v0.3.39/fundeploy-aarch64-apple-darwin.tar.gz"
-      mirror "https://gitee.com/farfarfun/fundeploy/releases/download/v0.3.39/fundeploy-aarch64-apple-darwin.tar.gz"
-      sha256 "c278174ce68c9b829554d8837dd8db1b2f311f94601d82593fb76f944d78ebae"
+      url "https://github.com/farfarfun/fundeploy/releases/download/v0.3.40/fundeploy-aarch64-apple-darwin.tar.gz"
+      mirror "https://gitee.com/farfarfun/fundeploy/releases/download/v0.3.40/fundeploy-aarch64-apple-darwin.tar.gz"
+      sha256 "c76a018b199dca98442e2ee536da494b006ddbfaa5416dff2b75c1ca36cfa713"
     end
     on_intel do
-      url "https://github.com/farfarfun/fundeploy/releases/download/v0.3.39/fundeploy-x86_64-apple-darwin.tar.gz"
-      mirror "https://gitee.com/farfarfun/fundeploy/releases/download/v0.3.39/fundeploy-x86_64-apple-darwin.tar.gz"
-      sha256 "d1375e452f2e8c759cd33c7250cdea5e4964dc62810fd866cc1d7ba0bfdd81c0"
+      url "https://github.com/farfarfun/fundeploy/releases/download/v0.3.40/fundeploy-x86_64-apple-darwin.tar.gz"
+      mirror "https://gitee.com/farfarfun/fundeploy/releases/download/v0.3.40/fundeploy-x86_64-apple-darwin.tar.gz"
+      sha256 "1a3bcb67b87cb5cdfa073b01bec1174ae791083e7db668f6b91e66feb3607ae1"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/farfarfun/fundeploy/releases/download/v0.3.39/fundeploy-aarch64-unknown-linux-musl.tar.gz"
-      mirror "https://gitee.com/farfarfun/fundeploy/releases/download/v0.3.39/fundeploy-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "4ac5d135892e4f19afbcd24a4c23a4c43549648e77c294e9249fd4d834d93a1a"
+      url "https://github.com/farfarfun/fundeploy/releases/download/v0.3.40/fundeploy-aarch64-unknown-linux-musl.tar.gz"
+      mirror "https://gitee.com/farfarfun/fundeploy/releases/download/v0.3.40/fundeploy-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "68f823bce7df9b7a2e8f29e66d316da8c528eba5b52b11904dfa32e7237a6e99"
     end
     on_intel do
-      url "https://github.com/farfarfun/fundeploy/releases/download/v0.3.39/fundeploy-x86_64-unknown-linux-musl.tar.gz"
-      mirror "https://gitee.com/farfarfun/fundeploy/releases/download/v0.3.39/fundeploy-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "71f94e52fbd164aa2740c7aeff3c311f0503ff7bb75351746752aac4e9b59535"
+      url "https://github.com/farfarfun/fundeploy/releases/download/v0.3.40/fundeploy-x86_64-unknown-linux-musl.tar.gz"
+      mirror "https://gitee.com/farfarfun/fundeploy/releases/download/v0.3.40/fundeploy-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "28877846606d3c8b3894653bc5e1b3b7982396d66b54041789c8c86287b1b487"
     end
   end
 
