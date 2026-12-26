@@ -155,19 +155,15 @@ desc = "Manage two-factor accounts locally and generate TOTP / HOTP codes offlin
 这一节和上面两个不是一类东西：它不进 APT 索引、不出 formula、CI 也装不了它（uTools
 是个带界面的宿主程序，无头 runner 上没有「装一个插件」这回事）。它在这张表里只为了
 一件事 —— 让插件也有一页中英双语的说明页，跟着 Release 自动更新。产物是一个
-`<包名>-<版本>.upx`，三个桌面系统共用同一个文件。
+`<包名>-<版本>.upxs`，三个桌面系统共用同一个文件。
 
 `cli = false` 是给 apt 那条线看的：verify 默认拿第二列跑 `--version`，而这个包装出
 来的是个窗口程序，在无头 runner 上跑它只会卡住。标了之后 verify 改成验 `.desktop`
 的 `Exec` 指到的东西在 PATH 上、版本问 `dpkg-query`。
 
-**真的只改这一个文件**：三个装机验证（apt、formula、cask）和站点（包列表、每个包
-自己那一页）都是按这张表遍历的，不用回去改 workflow，也不用改页面。当前收了三个
-能装的包（`fundeploy`、`funget`、`funclash`）和七个 uTools 插件（`utools-funotp`、
-`utools-funlink`、`utools-funchat`、`utools-fundoc`、`utools-funcalendar`、`utools-funqr`、`utools-funcalc`）。
-
-[时光常伴 FunCalendar](https://farfarfun.github.io/packages/utools-funcalendar/) 提供离线双历、
-节气与黄历宜忌查询；当前可从源码构建，尚未发布正式 UPX 安装包。
+装机验证和站点都按清单遍历。uTools 插件的中英简介和截图放在
+`site/pages/<包名>.toml`，安装区根据正式 Release 的 UPXS 和校验和自动生成。
+完整列表见 [uTools 插件索引](https://github.com/farfarfun-utools/utools-plugins)。
 
 前提是那个项目的 release 附件按约定命名，并且带一份 `SHA256SUMS`：
 
@@ -176,7 +172,7 @@ desc = "Manage two-factor accounts locally and generate TOTP / HOTP codes offlin
 | apt | `<包名>_<版本>_<架构>.deb`，`amd64`、`arm64` 各一个 |
 | formula | `<包名>-<target>.tar.gz` |
 | cask | `<应用名>-<版本>-macos-<架构>.dmg` |
-| utools | `<包名>-<版本>.upx`，不分平台和架构 |
+| utools | `<包名>-<版本>.upxs`，不分平台和架构 |
 
 cask 那一行的前缀是**显示名**而不是包名：包名必须小写（Debian 的要求），而应用在
 所有可见的地方叫 `FunClash`。
