@@ -40,6 +40,12 @@ text.zh = "通过支持图片生成的 API 线路作图，生成结果随话题�
 text.en = "Create images with a compatible image API; results stay with the conversation and are included in full backups."
 
 [[features]]
+title.zh = "整库备份"
+title.en = "Full backups"
+text.zh = "整库备份包含角色、对话、图片和 API 密钥。v1.0.9 及更早版本导出的是明文 JSON，传输和保存时请保护好文件。"
+text.en = "Full backups include personas, conversations, images and API keys. Versions up to v1.0.9 export plaintext JSON. Keep those files private in transit and in storage."
+
+[[features]]
 title.zh = "AI 角色目录"
 title.en = "Persona directory for AI"
 text.zh = "AI/MCP 工具只列出角色名称和 ID，不暴露提示词、模型配置、聊天记录或 API 密钥。"

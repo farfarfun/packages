@@ -15,8 +15,8 @@ description.en = "FunOTP is a uTools plugin that generates Google Authenticator�
 [[features]]
 title.zh = "本机算，不联网"
 title.en = "Computed locally"
-text.zh = "按 RFC 4226 / 6238 在本机算，插件自身不请求任何第三方服务。"
-text.en = "Codes follow RFC 4226 / 6238 and are computed on your machine; the plugin itself calls no third-party service."
+text.zh = "按 RFC 4226 / 6238 在本机生成验证码。只有手动操作 WebDAV 备份时才会连接你的服务器。"
+text.en = "Codes are computed locally using RFC 4226 and RFC 6238. WebDAV backup operations connect to your server on request."
 
 [[features]]
 title.zh = "搜完直接复制"
@@ -33,8 +33,8 @@ text.en = "Screen capture, image, clipboard, an otpauth link or by hand — plus
 [[features]]
 title.zh = "备份在你手上"
 title.en = "Backups stay yours"
-text.zh = "本地 JSON、WebDav，或者导出 otpauth 链接给别的验证器。"
-text.en = "Local JSON, WebDav, or export otpauth links to any other authenticator."
+text.zh = "支持本地 JSON、WebDAV 和 otpauth 链接。v1.0.5 及更早版本的备份和所有 otpauth 链接都含明文密钥，请妥善保管。"
+text.en = "Export local JSON, use WebDAV or transfer accounts via otpauth links. Protect backups from v1.0.5 and earlier and all otpauth links because they contain plaintext secrets."
 
 # 截图在插件自己的仓库里，构建时下到站点下面（见 render-site.py 的 fetch_shots）。
 # 只认 PNG：宽高是从文件头读出来写进 <img> 的，为的是图片加载时不跳版。

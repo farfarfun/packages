@@ -214,8 +214,7 @@ keep = 3
 app = "密钥随行"
 # 英文一句话简介。和 brew 的 desc 同一个用法：页面上没写标语时拿它顶上。
 desc = "Manage two-factor accounts locally and generate TOTP / HOTP codes offline"
-# 上架了 uTools 的「插件应用市场」就改成 true，页面上会多一条从商店装的说明。四个插件
-# 现在都还没上架，所以都不写 —— 写了等于在页面上许一个兑现不了的承诺。
+# 上架了 uTools 的「插件应用市场」就改成 true，页面上会多一条从商店装的说明。
 
 [[source]]
 repo = "farfarfun-utools/utools-funlink"
@@ -304,3 +303,27 @@ keep = 3
 [source.utools]
 app = "密藏随行"
 desc = "Manage multi-level local encrypted secrets via the native funsecret CLI with quick search, clipboard auto-clear and SQLite/MySQL/PostgreSQL sync"
+
+[[source]]
+repo = "farfarfun-utools/utools-funcolor"
+keep = 3
+
+[source.utools]
+app = "拾色生花"
+desc = "Pick colours from the screen or images and check palettes, gradients and contrast offline"
+
+[[source]]
+repo = "farfarfun-utools/utools-funmeme"
+keep = 3
+
+[source.utools]
+app = "趣图生花"
+desc = "Caption images, make text memes and export emoji stickers with optional online search"
+
+[[source]]
+repo = "farfarfun-utools/utools-funtime"
+keep = 3
+
+[source.utools]
+app = "分秒必争"
+desc = "Run timers, record stopwatch laps and plan meetings across time zones offline"

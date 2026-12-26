@@ -1,0 +1,46 @@
+name.zh = "分秒必争"
+name.en = "FunTime"
+tagline.zh = "输入 25m 开始专注，把倒计时留在桌面上。"
+tagline.en = "Type 25m to focus and keep your countdown in view."
+description.zh = "在 uTools 里启动多个倒计时、用秒表记次，或对照世界时钟安排跨时区会议。计时器、关注城市和悬浮窗偏好保存在本机，离线可用。"
+description.en = "Run multiple timers, record stopwatch laps and compare meeting times across cities in uTools. Timers, favourite cities and floating window preferences are stored locally for offline use."
+
+[[features]]
+title.zh = "倒计时和番茄钟"
+title.en = "Timers and focus sessions"
+text.zh = "在主搜索框输入 25m 或 1h30m 启动倒计时，也可以切换到专注、短休和长休模式。"
+text.en = "Start a countdown from the search bar with 25m or 1h30m, or switch between focus sessions and short or long breaks."
+
+[[features]]
+title.zh = "秒表记次"
+title.en = "Record laps"
+text.zh = "按 L 记录单圈，查看最快、最慢和平均用时，再导出 CSV。"
+text.en = "Press L to record a lap. Review the fastest, slowest and average times and export the results as CSV."
+
+[[features]]
+title.zh = "跨时区安排会议"
+title.en = "Plan across time zones"
+text.zh = "对照 28 个城市的当地时间，拖动时间轴预览各地昼夜和夏令时变化。"
+text.en = "Compare local times in 28 cities. Move the timeline to see daylight hours and daylight saving changes."
+
+[[features]]
+title.zh = "桌面悬浮窗"
+title.en = "Floating clock"
+text.zh = "把倒计时、秒表或两地时间固定在桌面上，直接在小窗里控制计时。"
+text.en = "Pin a countdown, stopwatch or dual clock above other windows and control the timer directly."
+
+[[shots]]
+light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funtime/master/docs/screenshots/home.png"
+dark = "https://raw.githubusercontent.com/farfarfun-utools/utools-funtime/master/docs/screenshots/dark.png"
+alt.zh = "多任务倒计时与番茄钟"
+alt.en = "Multiple countdowns and focus timer"
+
+[[shots]]
+light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funtime/master/docs/screenshots/worldclock.png"
+alt.zh = "世界时钟和跨时区会议滑块"
+alt.en = "World clocks with a meeting time slider"
+
+[[shots]]
+light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funtime/master/docs/screenshots/widget.png"
+alt.zh = "桌面置顶悬浮窗的计时模式与外观设置"
+alt.en = "Floating window timer modes and appearance settings"

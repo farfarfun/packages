@@ -1,0 +1,46 @@
+name.zh = "趣图生花"
+name.en = "FunMeme"
+tagline.zh = "给图片加字，做文字表情，复制到聊天窗口。"
+tagline.en = "Caption images and make stickers for your next chat."
+description.zh = "在 uTools 里输入「表情制作」或选中文字打开 FunMeme。内置图库、图片编辑和贴纸生成均可离线使用，选择在线来源并主动搜索时才请求相应服务。"
+description.en = "Open FunMeme in uTools or start with selected text. The built-in gallery, editor and sticker tools work offline. Online searches only run when you choose a provider and request results."
+
+[[features]]
+title.zh = "图片加字"
+title.en = "Caption an image"
+text.zh = "从 10 款手绘模板中挑选，或粘贴自己的图片，调整文字位置、字号和描边。"
+text.en = "Choose from 10 illustrated templates or paste your own photo. Adjust caption position, size and outline."
+
+[[features]]
+title.zh = "文字表情"
+title.en = "Turn text into a meme"
+text.zh = "输入一句话，在聊天气泡、便利贴等 8 种样式间切换。"
+text.en = "Type a phrase and choose from eight styles including chat bubbles and sticky notes."
+
+[[features]]
+title.zh = "贴纸与颜文字"
+title.en = "Stickers and kaomoji"
+text.zh = "按关键词检索 Emoji 和颜文字，复制字符或生成 512 像素的 PNG 贴纸。"
+text.en = "Search emoji and kaomoji by keyword. Copy the characters or make a 512-pixel PNG sticker."
+
+[[features]]
+title.zh = "按需联网搜索"
+title.en = "Optional online search"
+text.zh = "可选 Imgflip、GIPHY、Tenor 或自定义 HTTPS 接口。搜索词会发给所选服务，收藏和接口配置保存在本机。"
+text.en = "Search Imgflip, GIPHY, Tenor or a custom HTTPS endpoint. The selected service receives your request. Favourites and provider settings stay on your device."
+
+[[shots]]
+light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funmeme/master/docs/screenshots/maker.png"
+dark = "https://raw.githubusercontent.com/farfarfun-utools/utools-funmeme/master/docs/screenshots/dark.png"
+alt.zh = "梗图模板、配文和贴纸编辑面板"
+alt.en = "Meme editor with templates, captions and stickers"
+
+[[shots]]
+light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funmeme/master/docs/screenshots/textmeme.png"
+alt.zh = "文字表情的样式选择与预览"
+alt.en = "Text meme styles and preview"
+
+[[shots]]
+light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funmeme/master/docs/screenshots/emoji.png"
+alt.zh = "Emoji 贴纸和颜文字检索"
+alt.en = "Emoji sticker and kaomoji search"
