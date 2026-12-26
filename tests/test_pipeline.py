@@ -33,7 +33,7 @@ elif args[:2] == ["release", "download"]:
         sys.exit(1)
     out = pathlib.Path(args[args.index("--dir") + 1])
     if "SHA256SUMS" in args:
-        (out / "SHA256SUMS").write_text("")
+        (out / "SHA256SUMS").write_text(os.environ.get("TEST_SUMS", ""))
     else:
         (out / (repo.rsplit("/", 1)[-1] + "_1.0.0_amd64.deb")).write_text("deb")
 else:
@@ -92,6 +92,22 @@ class PipelineTests(unittest.TestCase):
                 result = self.run_script(script, manifest, out)
                 self.assertNotEqual(result.returncode, 0, result.stdout)
                 self.assertEqual(old.read_text(), "old version")
+
+    def test_native_arm64_cask_requires_explicit_opt_in(self):
+        manifest = self.path / "packages.toml"
+        config = '[[source]]\nrepo = "org/good"\n[source.cask]\napp = "Good"\ndesc = "Test"\n'
+        out = self.path / "Casks"
+        self.env["TEST_SUMS"] = "a" * 64 + "  Good-1.0.0-macos-native-arm64.dmg"
+        manifest.write_text(config)
+        self.assertNotEqual(self.run_script("render-cask.py", manifest, out).returncode, 0)
+        manifest.write_text(config + "native_arm64 = true\n")
+        result = self.run_script("render-cask.py", manifest, out)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        text = (out / "good.rb").read_text()
+        self.assertIn("v#{version}/Good-#{version}-macos-native-arm64.dmg", text)
+        self.assertIn('sha256 "' + "a" * 64 + '"', text)
+        self.assertIn("depends_on arch: :arm64", text)
+        self.assertNotIn("intel", text)
 
     def test_download_only_skips_apt_collection_and_verification(self):
         manifest = self.path / "packages.toml"

@@ -50,6 +50,14 @@ def in_apt(source: dict) -> bool:
     return source.get("apt", True) is not False and "utools" not in source
 
 
+def cask_assets(cask: dict, version: str) -> dict[str, str]:
+    """按发布约定列出所有必需的 DMG，供生成器和站点自检共用。"""
+    base = f"{cask['app']}-{version}-macos"
+    if cask.get("native_arm64"):
+        return {"arm64": f"{base}-native-arm64.dmg"}
+    return {arch: f"{base}-{arch}.dmg" for arch in ("arm64", "amd64")}
+
+
 def release_list(repo: str) -> list[dict]:
     """仓库里的正式 release，新的在前，每项是 `{"tag": ..., "date": "2026-10-16"}`。
 

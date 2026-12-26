@@ -48,6 +48,7 @@ release。**剩下的是在 [farfarfun/packages](https://github.com/farfarfun/pa
 | apt | `<包名>_<版本>_<架构>.deb` | `amd64`、`arm64` | 那个架构的机器在 `apt list` 里看不到这个包 |
 | formula | `<包名>-<target>.tar.gz` | 见下 | 少一个平台就不渲染那一块（不是错） |
 | cask | `<应用名>-<版本>-macos-<架构>.dmg` | `arm64`、`amd64` | **两个缺一个，整份 cask 都不生成** |
+| cask（`native_arm64 = true`） | `<应用名>-<版本>-macos-native-arm64.dmg` | 仅 `arm64` | 缺少 DMG 不生成 |
 | utools | `<包名>-<版本>.upxs` | 没有架构 | 安装一节只剩一条指向 Release 的链接 |
 
 - `<包名>` 一律小写（Debian 对 `Package` 字段的要求），默认**等于 GitHub 仓库名**。
@@ -143,7 +144,8 @@ checks = [["--help", "download"]]   # brew test 里的额外断言：[参数, �
 # 发 DMG 的桌面应用用这一节代替 [source.brew]。
 [source.cask]
 app = "FunClash"                # 显示名：DMG 名的前缀，也是 .app 的名字
-desc = "Multi-platform proxy client based on mihomo (Clash.Meta)"
+native_arm64 = true  # 只发布 <应用名>-<版本>-macos-native-arm64.dmg
+desc = "Multi-platform proxy client powered by FunRoute"
 min_macos = "monterey"          # 可选，Homebrew 的符号名
 bundle_id = "com.farfarfun.funclash"   # 可选，`brew uninstall --zap` 按它清用户数据
 

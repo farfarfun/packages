@@ -49,7 +49,7 @@ formula——所以很容易误以为是裸名字本身的问题。这儿 trust 
 桌面应用走 cask，装的是 DMG 里的 `.app`，不是命令行二进制：
 
 ```bash
-brew install funclash          # 装进 /Applications/FunClash.app
+brew install funclash          # 仅 Apple 芯片，装进 /Applications/FunClash.app
 brew uninstall --zap funclash  # 连 ~/Library 下的用户数据一起清
 ```
 
@@ -127,12 +127,14 @@ desc = "HTTP file transfer tool with ranged concurrency and resume"
 ```toml
 [[source]]
 repo = "farfarfun/funclash"
+apt = false       # Linux 只发布 tar.gz
 keep = 2
 cli = false       # 没有能在无头 runner 上跑的命令行入口
 
 [source.cask]
 app = "FunClash"  # 显示名：既是 DMG 附件名的前缀，也是 .app 的名字
-desc = "Multi-platform proxy client based on mihomo (Clash.Meta)"
+native_arm64 = true  # 只发布 <应用名>-<版本>-macos-native-arm64.dmg
+desc = "Multi-platform proxy client powered by FunRoute"
 min_macos = "monterey"
 bundle_id = "com.farfarfun.funclash"   # --zap 按它拼要清的目录
 ```
@@ -259,8 +261,7 @@ arm64 的机器会在列表里看到 amd64 的包，apt 直接判定「没有可
 
 **保留最近几版而不是只留最新。** 留多于一个才能 `apt install fundeploy=0.3.0`
 回退；只留最新的话，装坏了就没有退路。留几版按项目各写（`keep`）：命令行工具几 MB，
-留 3 版；funclash 一个 `.deb` 45 MB、两个架构，留 2 版就占去 180 MB，而上面那条
-1 GB 是整站的上限。
+留 3 版。桌面应用体积较大，设置时要考虑 Pages 整站 1 GB 的上限。
 
 **站点在构建时整个生成，不写死任何包名。** 页面上的版本、附件、校验和、更新日志
 全部来自 `packages.toml`、刚扫出来的 APT 索引和各项目的 Release —— 加一个包只改

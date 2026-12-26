@@ -11,7 +11,7 @@ SHA256SUMS，按里面的校验和拼出 `<包名>.rb`。附件名按约定认
 为什么不跟 render-formula.py 合成一个：两边的输入、输出和 DSL 都不一样。formula
 装的是 `<包名>-<target>.tar.gz` 里的一个二进制，cask 装的是 DMG 里的一个 `.app`；
 formula 用嵌套的 `on_macos`/`on_arm` 块并带一个 `test do`，cask 用 `arch` 加两分支
-的 `sha256` 且没有 test 块；formula 两个系统四个架构都发，cask 只有 macOS。塞进
+的 `sha256` 且没有 test 块；native_arm64 只收 macOS 的 native-arm64.dmg。塞进
 一个脚本等于两套逻辑共用一个名字。
 
 **cask 没有 Gitee 回落。** Cask 的 `url` 不认 `mirror` —— 那是 Formula 的 DSL，
@@ -54,36 +54,36 @@ def render(source: dict, tag: str, checksums: dict[str, str]) -> str | None:
     # 惯例是 url 里不写死版本，而 tag 要不要带 v 是各项目自己的事，不能假设。
     prefix = tag[: len(tag) - len(version)]
 
-    assets = {arch: f"{app}-{version}-macos-{arch}.dmg" for _, arch in ARCHES}
+    assets = manifest.cask_assets(cask, version)
     missing = sorted(a for a in assets.values() if a not in checksums)
-    # 两个架构缺一个就不出：`arch` + 两分支 `sha256` 是成对的写法，少一边得换成
-    # 另一种单架构写法。真缺了更可能是构建矩阵出了岔子，不该悄悄发一个半截的 cask。
     if missing:
         print(f"  {pkg} {tag}: 附件里缺 {', '.join(missing)}，无法生成", file=sys.stderr)
         return None
 
-    # `sha256 arm:` / `intel:` 两行的键名右对齐，照 homebrew/cask 里的排版。
-    pad = max(len(key) for key, _ in ARCHES) + 1
-    checks = [
-        f'{(key + ":").ljust(pad)} "{checksums[assets[arch]]}"'
-        for key, arch in ARCHES
-    ]
+    body = [f'cask "{pkg}" do']
+    if cask.get("native_arm64"):
+        dmg = manifest.cask_assets(cask, "#{version}")["arm64"]
+        sha = f'"{checksums[assets["arm64"]]}"'
+    else:
+        dmg = f"{app}-#{{version}}-macos-#{{arch}}.dmg"
+        body += ["  arch " + ", ".join(f'{key}: "{arch}"' for key, arch in ARCHES), ""]
+        sha = (",\n" + " " * 9).join(
+            f'{(key + ":"):<6} "{checksums[assets[arch]]}"' for key, arch in ARCHES
+        )
 
-    body = [
-        f'cask "{pkg}" do',
-        "  arch " + ", ".join(f'{key}: "{arch}"' for key, arch in ARCHES),
-        "",
+    body += [
         f'  version "{version}"',
-        "  sha256 " + (",\n" + " " * 9).join(checks),
+        f'  sha256 {sha}',
         "",
-        f'  url "https://github.com/{source["repo"]}/releases/download/'
-        f'{prefix}#{{version}}/{app}-#{{version}}-macos-#{{arch}}.dmg"',
+        f'  url "https://github.com/{source["repo"]}/releases/download/{prefix}#{{version}}/{dmg}"',
         f'  name "{app}"',
         f'  desc "{cask["desc"]}"',
         f'  homepage "https://github.com/{source["repo"]}"',
         "",
     ]
 
+    if cask.get("native_arm64"):
+        body.append("  depends_on arch: :arm64")
     if "min_macos" in cask:
         body += [f'  depends_on macos: :{cask["min_macos"]}', ""]
 

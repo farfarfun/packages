@@ -8,7 +8,7 @@
 #
 # 附件名按约定认，包名取仓库名：
 #   formula  `<包名>-<target>.tar.gz`
-#   cask     `<应用名>-<版本>-macos-<架构>.dmg`（前缀是显示名，见下面 funclash）
+#   cask     `<应用名>-<版本>-macos-<架构>.dmg`（native_arm64 只收 native-arm64）
 #   apt      `<包名>_<版本>_<架构>.deb`
 #   utools   `<包名>-<版本>.upx`
 # 各项目的 release workflow 本来就是一个模子出来的，不再单独配一遍。
@@ -111,50 +111,18 @@ checks = [["--help", "mirror"]]
 
 [[source]]
 repo = "farfarfun/funclash"
-# 一个 .deb 45 MB，两个架构，所以 keep=2 就占了 180 MB，而 Pages 整站上限 1 GB。
-# 留两版而不是三版：能回退是留多版的全部理由，两版就够用，第三版只是再占 90 MB。
-# funclash 自己的 README 也是按「apt 保留最近两版」写给用户的。
+# 3.x 的 Linux 产物只有 tar.gz，macOS 只发布 Apple 芯片版。
+apt = false
 keep = 2
-# 改名前的 tag（v0.9.0 及更早）万一被推回这个仓库，那些 release 里的 .deb 叫
-# `FlClash-<版本>-linux-<架构>.deb`，而 dpkg-scanpackages 的 glob 只认
-# `<包名>_<版本>_<架构>.deb` —— 它扫不到却一声不响，然后 build-deb-repo.sh 的
-# 条数核对会判整个组织的发布失败。写个下限把那些 tag 挡在外面。
 min_version = "1.0.0"
-# 没有能在 CI 里跑的命令行入口。postinst 往 /usr/bin 软链的 FunClash 是 Flutter
-# 的窗口程序，它的 main() 只把 argv 交给 URL scheme 处理（funclash 的
-# lib/main.dart），不认 --version，在无头 runner 上跑它只会卡住。verify 对
-# cli = false 的包改成查 .desktop 的 Exec 解析得到、版本从 dpkg 问。
 cli = false
 
-# cask 而不是 [source.brew]：render-formula.py 的 bin.install 要一个
-# `<包名>-<target>.tar.gz` 里的单个二进制，而这是个发 DMG 的桌面应用，没有那个
-# 东西。两种产物由两个渲染器分别生成，见 scripts/render-cask.py 的头注释。
 [source.cask]
-# 应用的显示名：既是 DMG 附件名的前缀，也是装进 /Applications 的 .app 名。跟包名
-# 不一样 —— 包名必须是小写的 funclash（Debian 对 package_name 的要求），而应用
-# 在所有可见的地方都叫 FunClash。
 app = "FunClash"
-desc = "Multi-platform proxy client based on mihomo (Clash.Meta)"
-# funclash 的 README 写的是 macOS 12 及以上。
+native_arm64 = true
+desc = "Multi-platform proxy client powered by FunRoute"
 min_macos = "monterey"
-# brew uninstall --zap 要清的用户数据按这个 bundle id 拼。应用没开沙箱
-# （macos/Runner/Release.entitlements 里没有 app-sandbox），所以数据直接落在
-# ~/Library 下，不在 Containers 里。macOS 上没有常驻的特权 helper 要清：提权走的
-# 是一次性的 osascript "with administrator privileges"，不装 launchd daemon。
 bundle_id = "com.farfarfun.funclash"
-
-[[source]]
-repo = "farfarfun-game/fungame-client"
-name = "fungame"
-keep = 2
-min_version = "0.1.1"
-cli = false
-
-[source.cask]
-app = "FunGame"
-desc = "Desktop shell for FunGame that opens a configurable server address"
-min_macos = "monterey"
-bundle_id = "com.farfarfun.fungame"
 
 [[source]]
 repo = "farfarfun-read/funread-web"

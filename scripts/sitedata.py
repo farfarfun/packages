@@ -528,6 +528,7 @@ def collect(
                 # 显示名：cask 装出来的 `.app` 名，或者插件在 uTools 里的名字。两者都是
                 # 「这东西在它那条渠道里叫什么」，和包名不是一回事。
                 "app": cask.get("app") or utools.get("app") or "",
+                "cask_assets": manifest.cask_assets(cask, latest["tag"].lstrip("vV")) if cask and latest else {},
                 "min_macos": cask.get("min_macos", ""),
                 "store": bool(utools.get("store", False)),
                 # 这东西是什么：命令行工具、桌面应用，还是 uTools 插件。页面上那枚灰
@@ -602,14 +603,13 @@ def check(data: dict, only: str | None) -> int:
                 bad += 1
 
         if "cask" in pkg["channels"]:
-            app = pkg["app"]
-            want = [f"{app}-{latest['tag'].lstrip('vV')}-macos-{a}.dmg" for a in ("arm64", "amd64")]
-            lost = [w for w in want if w not in names]
+            want = pkg["cask_assets"]
+            lost = [w for w in want.values() if w not in names]
             if lost:
                 print(f"  cask DMG       ! 缺 {', '.join(lost)}，整份 cask 不会生成")
                 bad += 1
             else:
-                print("  cask DMG       arm64、amd64 都有")
+                print(f"  cask DMG       {'、'.join(want)} 齐全")
 
         for platform in downloads["platforms"]:
             print(f"  下载区 {platform['id']:<9}{len(platform['files'])} 个文件")
