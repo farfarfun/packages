@@ -1,32 +1,32 @@
 class Funbuild < Formula
   desc "One-command release pipeline for Python, frontend, Flutter and Rust repos"
   homepage "https://github.com/farfarfun/funbuild"
-  version "1.6.110"
+  version "1.6.111"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/farfarfun/funbuild/releases/download/v1.6.110/funbuild-aarch64-apple-darwin.tar.gz"
-      mirror "https://gitee.com/farfarfun/funbuild/releases/download/v1.6.110/funbuild-aarch64-apple-darwin.tar.gz"
-      sha256 "4d0fb8eaf1d6ac86f4c985da95cfe75c0b68e517f7ecd418c57d5bdc09b1485d"
+      url "https://github.com/farfarfun/funbuild/releases/download/v1.6.111/funbuild-aarch64-apple-darwin.tar.gz"
+      mirror "https://gitee.com/farfarfun/funbuild/releases/download/v1.6.111/funbuild-aarch64-apple-darwin.tar.gz"
+      sha256 "369d1640eb2d2d919b5967c97464d2f0aeef99ea71ea7bf347bb9bda6e8fd5d5"
     end
     on_intel do
-      url "https://github.com/farfarfun/funbuild/releases/download/v1.6.110/funbuild-x86_64-apple-darwin.tar.gz"
-      mirror "https://gitee.com/farfarfun/funbuild/releases/download/v1.6.110/funbuild-x86_64-apple-darwin.tar.gz"
-      sha256 "4d6fe296375d86ce429f8f5cc9cffe12bd2e8e37d2ef94e5a55a6d452967ed23"
+      url "https://github.com/farfarfun/funbuild/releases/download/v1.6.111/funbuild-x86_64-apple-darwin.tar.gz"
+      mirror "https://gitee.com/farfarfun/funbuild/releases/download/v1.6.111/funbuild-x86_64-apple-darwin.tar.gz"
+      sha256 "dbd8bf61963a00b32bd110d3b30c9beba1e2e505b0ab3a52d4b2b836e3fa89ce"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/farfarfun/funbuild/releases/download/v1.6.110/funbuild-aarch64-unknown-linux-musl.tar.gz"
-      mirror "https://gitee.com/farfarfun/funbuild/releases/download/v1.6.110/funbuild-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "a868cfb7a189445b867675de5ba5046201e71bca8a98b8fc310156d9ab67b6c4"
+      url "https://github.com/farfarfun/funbuild/releases/download/v1.6.111/funbuild-aarch64-unknown-linux-musl.tar.gz"
+      mirror "https://gitee.com/farfarfun/funbuild/releases/download/v1.6.111/funbuild-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "2b68c56b615d4576e0994388cd4153d4c45dc833ae4122115c82bab1789ef089"
     end
     on_intel do
-      url "https://github.com/farfarfun/funbuild/releases/download/v1.6.110/funbuild-x86_64-unknown-linux-musl.tar.gz"
-      mirror "https://gitee.com/farfarfun/funbuild/releases/download/v1.6.110/funbuild-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "806235ee3b928b15ed9baf026676f4861646f7e77068f624e222f2f40ab4d6cf"
+      url "https://github.com/farfarfun/funbuild/releases/download/v1.6.111/funbuild-x86_64-unknown-linux-musl.tar.gz"
+      mirror "https://gitee.com/farfarfun/funbuild/releases/download/v1.6.111/funbuild-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "c82f4bab8bc3cbc661f0fdbf3092e58a2f9ba4f3aae3c64b100afea825af3ec1"
     end
   end
 
