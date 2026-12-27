@@ -294,7 +294,7 @@ keep = 3
 
 [source.utools]
 app = "数形万变"
-desc = "Offline 10-in-1 developer data studio for format conversion, SQL, Protobuf, encoding, JWT, hashes, regex, Cron, colour/base units and text diff"
+desc = "Offline 15-in-1 developer data studio for format conversion, SQL, Protobuf, encoding, JWT, hashes, regex, Cron, colour/base units and text diff"
 
 [[source]]
 repo = "farfarfun-utools/utools-funsecret"
