@@ -1,32 +1,32 @@
 class Funget < Formula
   desc "HTTP file transfer tool with ranged concurrency and resume"
   homepage "https://github.com/farfarfun/funget"
-  version "1.4.0"
+  version "1.5.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/farfarfun/funget/releases/download/v1.4.0/funget-aarch64-apple-darwin.tar.gz"
-      mirror "https://gitee.com/farfarfun/funget/releases/download/v1.4.0/funget-aarch64-apple-darwin.tar.gz"
-      sha256 "d2eef3145bdf56d029836329094e7b0685c04f945ae5ce6544c537f0795f7e30"
+      url "https://github.com/farfarfun/funget/releases/download/v1.5.0/funget-aarch64-apple-darwin.tar.gz"
+      mirror "https://gitee.com/farfarfun/funget/releases/download/v1.5.0/funget-aarch64-apple-darwin.tar.gz"
+      sha256 "a157dbcaf787ca78e8467eb5dfb6c452116c36ad495ed9e97b54b5bf0cd286ed"
     end
     on_intel do
-      url "https://github.com/farfarfun/funget/releases/download/v1.4.0/funget-x86_64-apple-darwin.tar.gz"
-      mirror "https://gitee.com/farfarfun/funget/releases/download/v1.4.0/funget-x86_64-apple-darwin.tar.gz"
-      sha256 "7fbe6c6320f5c41a4cb1d8072483c810fa273e71e1b93de00b32754b7dcd1ae1"
+      url "https://github.com/farfarfun/funget/releases/download/v1.5.0/funget-x86_64-apple-darwin.tar.gz"
+      mirror "https://gitee.com/farfarfun/funget/releases/download/v1.5.0/funget-x86_64-apple-darwin.tar.gz"
+      sha256 "02af87488644f798992260d6f6f19d2f271b08fe9125c26028a681e8bfca8f3f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/farfarfun/funget/releases/download/v1.4.0/funget-aarch64-unknown-linux-musl.tar.gz"
-      mirror "https://gitee.com/farfarfun/funget/releases/download/v1.4.0/funget-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "e41dd2253e2c4496a4f1ae40cb92d3fd309782fc2132df2e979e4e7032732cc5"
+      url "https://github.com/farfarfun/funget/releases/download/v1.5.0/funget-aarch64-unknown-linux-musl.tar.gz"
+      mirror "https://gitee.com/farfarfun/funget/releases/download/v1.5.0/funget-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "7236419e9a7a776d842903da20c725368069d5a4de6ac35e5f3a716bcb55b8b9"
     end
     on_intel do
-      url "https://github.com/farfarfun/funget/releases/download/v1.4.0/funget-x86_64-unknown-linux-musl.tar.gz"
-      mirror "https://gitee.com/farfarfun/funget/releases/download/v1.4.0/funget-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "863de61e4080f5a0b4b113a7e60fd1bf6d23173c4b9ad30c0468a4b8dc29e419"
+      url "https://github.com/farfarfun/funget/releases/download/v1.5.0/funget-x86_64-unknown-linux-musl.tar.gz"
+      mirror "https://gitee.com/farfarfun/funget/releases/download/v1.5.0/funget-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "b8541cc53b75bb446945d85cffea7ac1ba91481241012bb271cbc7d4e8ccf659"
     end
   end
 
