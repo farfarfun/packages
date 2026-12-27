@@ -1,11 +1,11 @@
 name.zh = "数形万变"
 name.en = "FunData"
 
-tagline.zh = "离线 10 合 1 开发者数据工具箱：格式互转、SQL、JWT、正则、Cron 与哈希一站搞定。"
-tagline.en = "An offline 10-in-1 developer data studio for formats, SQL, JWT, regex, Cron and hashes."
+tagline.zh = "用 15 个离线工具转换数据、格式化 SQL、解析 JWT 和测试正则。"
+tagline.en = "An offline 15-in-1 developer data studio for formats, SQL, JWT, regex, Cron and hashes."
 
-description.zh = "数形万变 FunData 是一款完全离线的 uTools 开发者数据工具箱，集成 10 格式双向互转、6 方言 SQL 美化、Protobuf 安全重编号、编解码与多时区时间戳、JWT 验签签发、哈希/HMAC 与 UUID/密钥生成、正则实验室、Cron 解析预测、色值进制字节换算以及双行号文本对比。"
-description.en = "FunData is a fully offline 10-in-1 uTools developer data studio covering 10-format conversion, 6-dialect SQL formatting, safe Protobuf renumbering, encoding and timezone timestamps, JWT verification and signing, hash/HMAC and UUID/key generation, a regex lab, Cron schedule analysis, colour/base/byte conversion and side-by-side text diff."
+description.zh = "数形万变 FunData 是一款完全离线的 uTools 开发者数据工具箱，提供 15 个工具，支持 10 种格式双向互转、6 方言 SQL 美化、Protobuf 安全重编号、编解码与多时区时间戳、JWT 验签签发、哈希/HMAC 与 UUID/密钥生成、正则实验室、Cron 解析预测、色值进制字节换算以及双行号文本对比。"
+description.en = "FunData is a fully offline 15-in-1 uTools developer data studio covering 10-format conversion, 6-dialect SQL formatting, safe Protobuf renumbering, encoding and timezone timestamps, JWT verification and signing, hash/HMAC and UUID/key generation, a regex lab, Cron schedule analysis, colour/base/byte conversion and side-by-side text diff."
 
 [[features]]
 title.zh = "格式、SQL 与 Protobuf"
@@ -40,8 +40,8 @@ text.en = "Runs 100% offline with zero network calls, and registers five local A
 [[shots]]
 light = "https://raw.githubusercontent.com/farfarfun-utools/utools-fundata/master/docs/screenshots/home.png"
 dark = "https://raw.githubusercontent.com/farfarfun-utools/utools-fundata/master/docs/screenshots/dark.png"
-alt.zh = "数形万变 10 合 1 开发者工作室总览与深色模式"
-alt.en = "FunData 10-in-1 developer studio overview and dark theme"
+alt.zh = "数形万变 15 合 1 开发者工作室总览与深色模式"
+alt.en = "FunData 15-in-1 developer studio overview and dark theme"
 caption.zh = "左侧分类侧栏与 10 款工具卡片总览，支持 ⌘K 快速跳转与浅色 / 深色 / 跟随系统。"
 caption.en = "Categorised sidebar and 10-tool studio overview with ⌘K quick jump in light and dark themes."
 

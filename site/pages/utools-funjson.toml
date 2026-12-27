@@ -34,8 +34,8 @@ text.en = "Repair broken JSON offline (with optional user-configured AI), genera
 [[features]]
 title.zh = "离线优先与 AI 工具"
 title.en = "Offline-first with AI tools"
-text.zh = "默认 100% 本机离线运行，无账号无埋点；注册 format_json、query_jsonpath、json_to_types 三个纯本地 AI/MCP 工具。"
-text.en = "Runs 100% offline by default with no account or telemetry, and registers three local AI/MCP tools: format_json, query_jsonpath and json_to_types."
+text.zh = "内置修复和 format_json、query_jsonpath、json_to_types 三个 AI/MCP 工具在本机运行。选择外部 AI 修复会把待修复内容发给配置的服务商。标签、历史和配置的 API Key 保存在本机。"
+text.en = "Built-in repair and the AI/MCP tools format_json, query_jsonpath and json_to_types run locally. External AI repair sends the input to your configured provider. Tabs, history and any configured API key are stored on your device."
 
 [[shots]]
 light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funjson/master/docs/screenshots/home.png"

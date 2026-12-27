@@ -36,12 +36,12 @@ text.zh = "AI/MCP 工具校验本机视频并加入队列，后续处理仍由�
 text.en = "The AI/MCP tool validates local videos and queues them; you choose the operation, with no automatic FFmpeg run."
 
 [[shots]]
-light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funvideo/main/docs/screenshots/home.png"
+light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funvideo/master/docs/screenshots/home.png"
 alt.zh = "视频工坊的顶部分组工具栏、文件队列和处理参数"
 alt.en = "FunVideo toolbar above the file queue and processing options"
 
 [[shots]]
-light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funvideo/main/docs/screenshots/tools.png"
+light = "https://raw.githubusercontent.com/farfarfun-utools/utools-funvideo/master/docs/screenshots/tools.png"
 alt.zh = "视频工坊的画面裁剪工具"
 alt.en = "FunVideo crop tool"
 
