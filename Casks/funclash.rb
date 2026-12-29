@@ -1,6 +1,6 @@
 cask "funclash" do
-  version "3.0.29"
-  sha256 "abb769d224a9360cf8141b44282c094d21dcb7c95d66323c69aa55da2e3af9f1"
+  version "3.0.30"
+  sha256 "245c71af676242e8a258a01440298562e1ff84d322181a9a60aeb3bb443068e2"
 
   url "https://github.com/farfarfun/funclash/releases/download/v#{version}/FunClash-#{version}-macos-native-arm64.dmg"
   name "FunClash"
